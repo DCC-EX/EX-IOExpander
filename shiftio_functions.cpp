@@ -11,12 +11,8 @@ static bool mapPins(uint8_t clk, uint8_t latch, uint8_t data,
   return true;
 }
 
-static uint8_t shiftInByte_phys(uint8_t pClk, uint8_t pLatch, uint8_t pData) {
+static uint8_t shiftInByte_phys(uint8_t pClk, uint8_t pData) {
   uint8_t value = 0;
-
-  digitalWrite(pLatch, HIGH);
-  delayMicroseconds(1);
-  digitalWrite(pLatch, LOW);
 
   for (int i = 0; i < 8; i++) {
     digitalWrite(pClk, LOW);
@@ -61,8 +57,13 @@ void exioShiftInBytes(uint8_t clk, uint8_t latch, uint8_t data, uint8_t* out, ui
   USB_SERIAL.print(pLatch); USB_SERIAL.print("/");
   USB_SERIAL.println(pData);
 
+  // Load the whole shift-register chain once, then clock all requested bytes.
+  digitalWrite(pLatch, HIGH);
+  delayMicroseconds(1);
+  digitalWrite(pLatch, LOW);
+
   for (uint8_t i = 0; i < nBytes; i++) {
-    out[i] = shiftInByte_phys(pClk, pLatch, pData);
+    out[i] = shiftInByte_phys(pClk, pData);
   }
 }
 
