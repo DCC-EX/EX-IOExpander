@@ -90,9 +90,10 @@ void initialisePins() {
 * Function to enable pins as digital input pins to start reading
 */
 bool enableDigitalInput(uint8_t pin, bool pullup) {
-  if (!bitRead(pinMap[pin].capability, DI)) {
+  if (pin >= numPins || !bitRead(pinMap[pin].capability, DIGITAL_INPUT)) {
     USB_SERIAL.print(F("ERROR! pin "));
-    USB_SERIAL.print(pinMap[pin].physicalPin);
+    if (pin < numPins) USB_SERIAL.print(pinMap[pin].physicalPin);
+    else USB_SERIAL.print(pin);
     USB_SERIAL.println(F(" not capable of digital input"));
     return false;
   }

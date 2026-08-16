@@ -69,10 +69,7 @@ void testInput(bool enable) {
     inputTesting = true;
     for (uint8_t pin = 0; pin < numPins; pin++) {
       if (bitRead(pinMap[pin].capability, DIGITAL_INPUT)) {
-        exioPins[pin].enable = 1;
-        exioPins[pin].mode = MODE_DIGITAL;
-        exioPins[pin].pullup = 0;
-        exioPins[pin].direction = 1;
+        enableDigitalInput(pin, false);
       }
     }
   } else {
@@ -118,10 +115,7 @@ void testPullup(bool enable) {
     pullupTesting = true;
     for (uint8_t pin = 0; pin < numPins; pin++) {
       if (bitRead(pinMap[pin].capability, DIGITAL_INPUT)) {
-        exioPins[pin].enable = 1;
-        exioPins[pin].mode = MODE_DIGITAL;
-        exioPins[pin].pullup = 1;
-        exioPins[pin].direction = 1;
+        enableDigitalInput(pin, true);
       }
     }
   } else {
