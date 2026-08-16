@@ -412,7 +412,7 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
         map = emptyMap;
       }
 
-      
+
       if (!_writeFrame(s, EXIOINITA, map, n)) {
         #ifdef DIAG_IO
           USB_SERIAL.println(F("TCP: tx failed, dropping client [EXIOINITA]"));
@@ -420,8 +420,8 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
         _dropClient();
         return;
       }
-      
-      
+
+
       /*
       #ifdef DIAG_IO
       USB_SERIAL.print(F("TCP: INITA map bytes: "));
@@ -441,7 +441,7 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
       #endif
       if (!ok) { _dropClient(); return; }
       */
-      
+
 
       return;
     }

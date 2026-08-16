@@ -1,6 +1,6 @@
 /*
  *  © 2023, Peter Cole. All rights reserved.
- *  
+ *
  *  This file is part of EX-IOExpander.
  *
  *  This is free software: you can redistribute it and/or modify
@@ -120,7 +120,7 @@ void processSerialInput() {
       serialCaseC(ssid, pass);
       return;
     }
-    
+
     if (activity == 'N') { serialCaseN(); return; }
     if (activity == 'L') { serialCaseL(); return; }
         if (activity == 'I') {
