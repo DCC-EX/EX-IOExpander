@@ -79,6 +79,12 @@
   static EthernetClient _client;
 #endif
 
+static inline void _dropClient() {
+#if defined(EXIO_TCP_WIFI) || defined(EXIO_TCP_ETH)
+  if (_client) _client.stop();
+#endif
+}
+
 // ------------------------- State mirroring I2C ------------------------------
 
 static uint8_t outboundFlag = 0;
@@ -161,9 +167,11 @@ static inline void _tinyYield() {
 #endif
 }
 
+#if defined(EXIO_TCP_WIFI) || defined(EXIO_TCP_ETH)
 static inline IPAddress _ipFromBytes(const uint8_t b[4]) {
   return IPAddress(b[0], b[1], b[2], b[3]);
 }
+#endif
 
 // ------------------------- Framing helpers ----------------------------------
 // Request:  [CMD][LEN][PAYLOAD...]
@@ -380,7 +388,7 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
         #ifdef DIAG_IO
           USB_SERIAL.println(F("TCP: tx failed, dropping client [EXIOINIT]"));
         #endif
-        _client.stop();
+        _dropClient();
         return;
       }
 
@@ -409,7 +417,7 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
         #ifdef DIAG_IO
           USB_SERIAL.println(F("TCP: tx failed, dropping client [EXIOINITA]"));
         #endif
-        _client.stop();
+        _dropClient();
         return;
       }
       
@@ -431,7 +439,7 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
       USB_SERIAL.print(F(" ok="));
       USB_SERIAL.println(ok ? 1 : 0);
       #endif
-      if (!ok) { _client.stop(); return; }
+      if (!ok) { _dropClient(); return; }
       */
       
 
@@ -457,7 +465,7 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
         #ifdef DIAG_IO
           USB_SERIAL.println(F("TCP: tx failed, dropping client [EXIORDAN]"));
         #endif
-        _client.stop();
+        _dropClient();
         return;
       }
       return;
@@ -494,7 +502,7 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
         #ifdef DIAG_IO
           USB_SERIAL.println(F("TCP: tx failed, dropping client [EXIORDD]"));
         #endif
-        _client.stop();
+        _dropClient();
         return;
       }
       return;
@@ -508,7 +516,7 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
         #ifdef DIAG_IO
           USB_SERIAL.println(F("TCP: tx failed, dropping client [EXIOVER]"));
         #endif
-        _client.stop();
+        _dropClient();
         return;
       }
 
@@ -638,7 +646,7 @@ static void _handleCommand(Stream& s, uint8_t cmd, const uint8_t* payload, uint8
 
 static void _serverRebind() {
 #if defined(EXIO_TCP_WIFI) || defined(EXIO_TCP_ETH)
-  if (_client) _client.stop();
+  _dropClient();
   // On many cores, calling begin() again is fine to rebind.
   _server.begin();
 #endif
