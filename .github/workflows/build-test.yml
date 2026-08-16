@@ -15,6 +15,8 @@ jobs:
       run: pip install -U platformio
     - name: Copy generic config over
       run: cp myConfig.example.h myConfig.h
+    - name: Run shift-register protocol regression tests
+      run: python -m unittest discover -s tests -p "test_*.py"
     - name: Install PlatformIO dependencies
       run: pio pkg install
     - name: Copy F412ZG variant files
