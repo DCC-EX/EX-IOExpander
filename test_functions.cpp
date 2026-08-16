@@ -43,6 +43,7 @@ void testAnalogue(bool enable) {
     testPullup(false);
     diag = true;
     analogueTesting = true;
+    displayVpin = 0xFFFF;
     for (uint8_t pin = 0; pin < numPins; pin++) {
       if (bitRead(pinMap[pin].capability, ANALOGUE_INPUT)) {
         exioPins[pin].enable = 1;
@@ -67,6 +68,7 @@ void testInput(bool enable) {
     testPullup(false);
     diag = true;
     inputTesting = true;
+    displayVpin = 0xFFFF;
     for (uint8_t pin = 0; pin < numPins; pin++) {
       if (bitRead(pinMap[pin].capability, DIGITAL_INPUT)) {
         exioPins[pin].enable = 1;
@@ -92,6 +94,7 @@ void testOutput(bool enable) {
     testPullup(false);
     diag = true;
     outputTesting = true;
+    displayVpin = 0xFFFF;
     for (uint8_t pin = 0; pin < numPins; pin++) {
       if (bitRead(pinMap[pin].capability, DIGITAL_OUTPUT)) {
         exioPins[pin].enable = 1;
@@ -116,6 +119,7 @@ void testPullup(bool enable) {
     testInput(false);
     diag = true;
     pullupTesting = true;
+    displayVpin = 0xFFFF;
     for (uint8_t pin = 0; pin < numPins; pin++) {
       if (bitRead(pinMap[pin].capability, DIGITAL_INPUT)) {
         exioPins[pin].enable = 1;

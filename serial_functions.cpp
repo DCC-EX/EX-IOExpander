@@ -62,7 +62,8 @@ void processSerialInput() {
     strtokIndex = strtok(serialInputChars," ");
     char activity = strtokIndex[0];    // activity is our first parameter
     strtokIndex = strtok(NULL," ");       // space is null, separator
-    unsigned long parameter;
+    unsigned long parameter = 0;
+    char *pinParameter = NULL;
     uint8_t vpin, profile;
     uint16_t value;
     if (activity == 'W') {
@@ -78,11 +79,14 @@ void processSerialInput() {
         profile = strtoul(strtokIndex, NULL, 10);  // get the profile
       }
     } else {
-      parameter = strtol(strtokIndex, NULL, 10);
+      if (strtokIndex != NULL) {
+        parameter = strtol(strtokIndex, NULL, 10);
+      }
+      pinParameter = strtok(NULL, " ");
     }
     switch (activity) {
       case 'D': // Enable/disable diagnostic output
-        serialCaseD(parameter);
+        serialCaseD(parameter, pinParameter);
         break;
       case 'E': // Erase EEPROM
         eraseI2CAddress();
@@ -130,7 +134,12 @@ void setAnalogueTesting() {
   }
 }
 
-void serialCaseD(unsigned long parameter) {
+void serialCaseD(unsigned long parameter, char *pinParameter) {
+  if (pinParameter != NULL) {
+    displayVpin = strtoul(pinParameter, NULL, 10);
+  } else if (!parameter) {
+    displayVpin = 0xFFFF;
+  }
   if (diag && parameter) {
     displayDelay = parameter * 1000;
     USB_SERIAL.print(F("Diagnostics enabled, delay set to "));

@@ -25,7 +25,7 @@
 
 void processSerialInput();
 void setAnalogueTesting();
-void serialCaseD(unsigned long parameter);
+void serialCaseD(unsigned long parameter, char *pinParameter);
 void setInputTesting();
 void setOutputTesting();
 void setPullupTesting();

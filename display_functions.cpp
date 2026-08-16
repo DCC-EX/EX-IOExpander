@@ -28,6 +28,7 @@ uint8_t versionBuffer[3];   // Array to hold version info to send to device driv
 unsigned long lastPinDisplay = 0;   // Last time in millis we displayed DIAG input states
 unsigned long displayDelay = DIAG_CONFIG_DELAY * 1000;    // Delay in ms between diag display updates
 uint16_t firstVpin = 0;
+uint16_t displayVpin = 0xFFFF;
 uint8_t displayEvent = 0x00;
 uint8_t displayEventFlag = 0;
 
@@ -54,6 +55,9 @@ void displayPins() {
     lastPinDisplay = millis();
     USB_SERIAL.println("Current pin states:");
     for (uint8_t pin = 0; pin < numPins; pin++) {
+      if (displayVpin != 0xFFFF && firstVpin + pin != displayVpin) {
+        continue;
+      }
       String pinLabel = pinNameMap[pin].pinLabel;
       if (pinLabel.length() == 1) {
         pinLabel += "   ";
