@@ -703,7 +703,11 @@ void tcpLoop() {
   }
 
   if (!_client || !_client.connected()) {
-    WiFiClient incoming = _server.available();
+    #if defined(EXIO_TCP_WIFI)
+      WiFiClient incoming = _server.available();
+    #elif defined(EXIO_TCP_ETH)
+      EthernetClient incoming = _server.available();
+    #endif
     if (incoming) {
       _client.stop();
       _client = incoming;
