@@ -137,7 +137,8 @@ void setAnalogueTesting() {
 void serialCaseD(unsigned long parameter, char *pinParameter) {
   if (pinParameter != NULL) {
     displayVpin = strtoul(pinParameter, NULL, 10);
-  } else if (!parameter) {
+  } else {
+    // Omitting the optional Vpin keeps the original all-pin diagnostic mode.
     displayVpin = 0xFFFF;
   }
   if (diag && parameter) {
